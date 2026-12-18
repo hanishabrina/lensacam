@@ -43,7 +43,7 @@
             filter: brightness(0.94);
         }
 
-        /* Efek interaktif untuk kartu */
+        /* Efek interaktif standar untuk kartu */
         .card-interactive {
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
         }
@@ -53,6 +53,35 @@
         }
         .card-interactive:active {
             transform: translateY(-1px) scale(0.985);
+        }
+
+        /* Animasi masuk memantul (spring/bouncy) untuk kartu katalog */
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.95);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(-6px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-bounce {
+            animation: cardPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.25s ease;
+        }
+        .card-bounce:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 22px 40px -12px rgba(35, 24, 21, 0.28);
+        }
+        .card-bounce:active {
+            transform: translateY(-2px) scale(0.96);
         }
     </style>
 </head>

@@ -86,7 +86,7 @@
     ];
 @endphp
 
-<!-- Grid 3 Kolom Kartu Produk -->
+<!-- Grid 3 Kolom Kartu Produk dengan Animasi Mantul -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
     @if ($equipments->count() > 0)
         @foreach ($equipments as $index => $equipment)
@@ -119,7 +119,8 @@
                 }
             @endphp
 
-            <div class="rounded-2xl bg-[#F8F3D4] border border-[#3E2721]/15 overflow-hidden shadow-[0_12px_28px_-10px_rgba(35,24,21,0.14)] flex flex-col justify-between">
+            <div class="card-bounce rounded-2xl bg-[#F8F3D4] border border-[#3E2721]/15 overflow-hidden shadow-[0_12px_28px_-10px_rgba(35,24,21,0.14)] flex flex-col justify-between"
+                 style="animation-delay: {{ ($index % 6) * 70 }}ms;">
                 <div>
                     <!-- Foto Produk -->
                     <div class="relative h-48 overflow-hidden bg-[#231815]">
