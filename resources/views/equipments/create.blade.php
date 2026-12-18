@@ -3,7 +3,7 @@
 @section('title', 'Tambah Alat')
 
 @section('content')
-<div class="max-w-2xl mx-auto">
+<div>
     <a href="{{ route('equipments.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#3E2721] hover:text-[#231815] mb-5">
         ← Kembali ke Katalog Alat
     </a>
@@ -14,10 +14,10 @@
                 Inventaris Baru
             </span>
             <h1 class="font-serif text-2xl sm:text-3xl font-extrabold text-[#F5EFC6] mt-3">Tambah Alat Baru</h1>
-            <p class="text-xs sm:text-sm text-[#F5EFC6]/80 mt-1">Masukkan informasi kode, kategori, tarif sewa harian, dan stok unit tersedia.</p>
+            <p class="text-xs sm:text-sm text-[#F5EFC6]/80 mt-1">Masukkan informasi kode, kategori, tarif sewa harian, stok unit, dan foto peralatan.</p>
         </div>
 
-        <form action="{{ route('equipments.store') }}" method="POST" class="p-7 sm:p-10 space-y-5">
+        <form action="{{ route('equipments.store') }}" method="POST" enctype="multipart/form-data" class="p-7 sm:p-10 space-y-5">
             @csrf
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
@@ -61,6 +61,14 @@
                            class="w-full rounded-2xl bg-[#F8F3D4] border border-[#3E2721]/20 px-4 py-3 text-sm text-[#231815] focus:bg-[#F5EFC6] focus:border-[#3E2721] focus:ring-4 focus:ring-[#8EB4D6] focus:outline-none transition">
                     @error('stock') <p class="text-xs text-[#8B1E24] mt-1 font-bold">{{ $message }}</p> @enderror
                 </div>
+            </div>
+
+            <div>
+                <label for="image" class="block text-xs font-extrabold text-[#231815] mb-1.5">Foto Peralatan (Opsional)</label>
+                <input id="image" type="file" name="image" accept="image/*"
+                       class="w-full rounded-2xl bg-[#F8F3D4] border border-[#3E2721]/20 px-4 py-2.5 text-xs font-semibold text-[#231815] file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-[#3E2721] file:text-[#F5EFC6] hover:file:bg-[#8B1E24] focus:bg-[#F5EFC6] focus:border-[#3E2721] focus:ring-4 focus:ring-[#8EB4D6] focus:outline-none transition">
+                <p class="text-[11px] text-[#3E2721]/70 mt-1.5">Format: JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</p>
+                @error('image') <p class="text-xs text-[#8B1E24] mt-1 font-bold">{{ $message }}</p> @enderror
             </div>
 
             <div class="pt-3 flex items-center gap-3">

@@ -3,7 +3,7 @@
 @section('title', 'Edit Alat')
 
 @section('content')
-<div class="max-w-3xl mx-auto">
+<div>
     <div class="mb-7 pb-4 border-b border-[#3E2721]/20 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
             <span class="text-xs font-bold uppercase tracking-wider text-[#8B1E24]">★ Perbarui Data</span>
@@ -25,7 +25,7 @@
         </div>
     @endif
 
-    <form action="{{ route('equipments.update', $equipment) }}" method="POST"
+    <form action="{{ route('equipments.update', $equipment) }}" method="POST" enctype="multipart/form-data"
           class="rounded-2xl bg-[#EFE6B8] border border-[#3E2721]/20 p-6 sm:p-8 space-y-5 shadow-[0_14px_34px_-10px_rgba(35,24,21,0.14)]">
         @csrf
         @method('PUT')
@@ -64,6 +64,20 @@
                 <input id="stock" type="number" name="stock" value="{{ old('stock', $equipment->stock) }}" required min="0"
                        class="w-full rounded-xl bg-[#F8F3D4] text-[#231815] border border-[#3E2721]/25 px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#8EB4D6]">
             </div>
+        </div>
+
+        <div>
+            <label for="image" class="block text-xs font-bold uppercase text-[#3E2721] mb-1.5">Foto Peralatan (Opsional)</label>
+            <input id="image" type="file" name="image" accept="image/*"
+                   class="w-full rounded-xl bg-[#F8F3D4] text-[#231815] border border-[#3E2721]/25 px-3.5 py-2 text-xs font-semibold file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-[#3E2721] file:text-[#F5EFC6] hover:file:bg-[#8B1E24] focus:outline-none focus:ring-2 focus:ring-[#8EB4D6] transition">
+            <p class="text-[11px] text-[#3E2721]/70 mt-1.5">Kosongkan jika tidak ingin mengubah foto. Format: JPG, JPEG, PNG, atau WEBP (maks. 2 MB).</p>
+            @if ($equipment->image)
+                <div class="mt-3">
+                    <span class="block text-[10px] font-bold uppercase text-[#3E2721]/70 mb-1">Foto Saat Ini:</span>
+                    <img src="{{ asset('storage/' . $equipment->image) }}" alt="{{ $equipment->name }}"
+                         class="h-28 w-auto rounded-xl object-cover border border-[#3E2721]/20 shadow-sm">
+                </div>
+            @endif
         </div>
 
         <div class="pt-4 border-t border-[#3E2721]/15 flex items-center justify-end gap-3">

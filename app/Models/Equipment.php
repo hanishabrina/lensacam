@@ -30,6 +30,7 @@ class Equipment extends Model
         'category',
         'price_per_day',
         'stock',
+        'image',
     ];
 
     /**

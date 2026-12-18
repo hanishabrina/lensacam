@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Equipment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -66,6 +67,10 @@ class EquipmentController extends Controller
     {
         $validated = $this->validateEquipment($request);
 
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('equipments', 'public');
+        }
+
         Equipment::create($validated);
 
         return redirect()
@@ -88,6 +93,13 @@ class EquipmentController extends Controller
     {
         $validated = $this->validateEquipment($request, $equipment);
 
+        if ($request->hasFile('image')) {
+            if ($equipment->image) {
+                Storage::disk('public')->delete($equipment->image);
+            }
+            $validated['image'] = $request->file('image')->store('equipments', 'public');
+        }
+
         $equipment->update($validated);
 
         return redirect()
@@ -104,6 +116,10 @@ class EquipmentController extends Controller
             return redirect()
                 ->route('equipments.index')
                 ->with('error', 'Alat tidak dapat dihapus karena masih ada penyewaan aktif.');
+        }
+
+        if ($equipment->image) {
+            Storage::disk('public')->delete($equipment->image);
         }
 
         $equipment->delete();
@@ -131,6 +147,7 @@ class EquipmentController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'price_per_day' => ['required', 'integer', 'min:0'],
             'stock' => ['required', 'integer', 'min:0'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
     }
 }
