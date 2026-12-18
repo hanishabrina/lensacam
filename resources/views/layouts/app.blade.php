@@ -27,6 +27,33 @@
                 radial-gradient(at 0% 0%, rgba(212, 228, 242, 0.65) 0px, transparent 48%),
                 radial-gradient(at 100% 100%, rgba(232, 221, 166, 0.85) 0px, transparent 52%);
         }
+
+        /* Efek halus untuk semua tombol & link */
+        a, button {
+            transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease,
+                        filter 0.2s ease;
+        }
+        a:hover, button:hover {
+            filter: brightness(1.04);
+        }
+        a:active, button:active {
+            transform: scale(0.95) translateY(1px);
+            filter: brightness(0.94);
+        }
+
+        /* Efek interaktif untuk kartu */
+        .card-interactive {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+        }
+        .card-interactive:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px -12px rgba(35, 24, 21, 0.22);
+        }
+        .card-interactive:active {
+            transform: translateY(-1px) scale(0.985);
+        }
     </style>
 </head>
 <body class="bg-expedition text-[#231815] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#8B1E24] selection:text-[#F5EFC6]">
