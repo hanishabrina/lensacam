@@ -55,33 +55,17 @@
             transform: translateY(-1px) scale(0.985);
         }
 
-        /* Animasi masuk memantul (spring/bouncy) untuk kartu katalog */
-        @keyframes cardPopIn {
-            0% {
-                opacity: 0;
-                transform: translateY(18px) scale(0.95);
-            }
-            65% {
-                opacity: 1;
-                transform: translateY(-6px) scale(1.02);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
+        /* Efek mantul HANYA saat kursor diarahkan (hover) ke kartu katalog */
         .card-bounce {
-            animation: cardPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        box-shadow 0.25s ease;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.28s ease;
         }
         .card-bounce:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 22px 40px -12px rgba(35, 24, 21, 0.28);
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 24px 44px -12px rgba(35, 24, 21, 0.30);
         }
         .card-bounce:active {
-            transform: translateY(-2px) scale(0.96);
+            transform: translateY(-2px) scale(0.97);
         }
     </style>
 </head>
