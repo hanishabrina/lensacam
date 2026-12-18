@@ -123,7 +123,7 @@
                 <div>
                     <!-- Foto Produk -->
                     <div class="relative h-48 overflow-hidden bg-[#231815]">
-                        <img src="{{ $photoUrl }}" alt="{{ $equipment->name }}" class="w-full h-full object-cover">
+                        <img src="{{ $equipment->image ? asset('storage/' . $equipment->image) : $photoUrl }}" alt="{{ $equipment->name }}" class="w-full h-full object-cover">
                         <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-[#F5EFC6] text-[#231815] text-[10px] font-bold">
                                 {{ $equipment->code }}
